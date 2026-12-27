@@ -68,7 +68,7 @@ ${head}
 <a class="skip" href="#main">Skip to the lesson</a>
 <header class="top"><button type="button" id="menu" aria-expanded="false" aria-controls="side">Lessons</button><a class="brand" href="index.html" aria-label="${esc(site.title)}"><span class="wide">The Defender's </span>Notebook</a><span class="grow"></span><button type="button" id="find">Search <kbd>/</kbd></button><button type="button" id="theme">Light</button></header>
 <div class="frame"><nav id="side" aria-label="Course">${nav(id)}</nav><main id="main" tabindex="-1">${body}</main></div>
-<footer class="foot"><p>For defence and learning. Test only what you own or have written permission to test: <a href="rules.html">the rules</a>. Examples were run with ${verified.version}. Lessons, drawings and code are original to this site, and every outside fact links to its <a href="sources.html">source</a>.</p></footer>
+<footer class="foot"><p>For defence and learning. Test only what you own or have written permission to test: <a href="rules.html">the rules</a>. Examples were run with ${verified.version}. Lessons, drawings and code are original to this site, and the outside facts link to their <a href="sources.html">sources</a>.</p></footer>
 <dialog id="search" aria-label="Search the course"><form method="dialog"><input id="q" type="search" placeholder="Search lessons, attacks, words" aria-label="Search" autocomplete="off"><button>Close</button></form><ul id="hits"></ul></dialog>
 ${tail}
 </body>

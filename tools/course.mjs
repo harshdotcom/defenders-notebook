@@ -22,7 +22,7 @@ export const parts = [
       ['Language models', ['prompt-injection', 'jailbreaks', 'retrieval', 'output-handling']],
       ['Agents and machines', ['agents', 'agent-gate', 'sandboxing', 'agent-supply-chain', 'robots']],
       ['Living with AI', ['deepfakes', 'ai-for-defence', 'red-teaming', 'ai-rules', 'project-agent']]] },
-  { id: 'attackers', dir: '4-attackers', n: 4, title: 'How attackers keep getting stronger', blurb: 'What has really changed, with a date and a source on every claim, and a label that says whether it is documented, assessed or a forecast.',
+  { id: 'attackers', dir: '4-attackers', n: 4, title: 'How attackers keep getting stronger', blurb: 'What has really changed, with dates, sources, and a label that says whether it is documented, assessed or a forecast.',
     groups: [['Read the evidence', ['reading-claims', 'timeline']],
       ['What changed', ['crime-economy', 'speed', 'logins', 'supply-chain-cases', 'quiet-access', 'critical-systems', 'fraud']],
       ['The newest part', ['ai-attackers', 'agent-attacks', 'harvest-now']]] },

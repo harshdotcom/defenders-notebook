@@ -80,7 +80,7 @@ The recorded results come from Python 3.13 and cryptography 51 on Linux.
 
 ## Facts get old
 
-The parts on AI and on attackers describe the state of 27 December 2026. Each claim has
+The parts on AI and on attackers describe the state of 27 December 2026. Key claims have
 a source and a label: documented, reported, assessed or forecast. The page "Sources"
 lists them all, so you can check what has changed.
 
