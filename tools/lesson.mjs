@@ -135,7 +135,7 @@ export function renderer({ id, results, warn }) {
         const q = seq(a, { hide: true }), ans = seq(b);
         const ex = s.type !== 'predict';
         tasks.push([s.type, inline(s.title)]);
-        return `<section class="try ${s.type}"><h3>${s.type === 'hand' ? 'By hand' : ex ? 'Exercise' : 'Predict'}: ${inline(s.title)}</h3>${q.html}<details><summary>${ex ? 'Show a solution' : 'Show what happens'}</summary><div>${q.outs}${ans.html}</div></details></section>`;
+        return `<section class="try ${s.type}"><h3><span class="kind">${s.type === 'hand' ? 'By hand' : ex ? 'Exercise' : 'Predict'}<i>: </i></span>${inline(s.title)}</h3>${q.html}<details><summary>${ex ? 'Show a solution' : 'Show what happens'}</summary><div>${q.outs}${ans.html}</div></details></section>`;
       }
       case 'quiz': {
         const items = [], rest = [];

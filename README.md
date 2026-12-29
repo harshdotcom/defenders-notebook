@@ -50,7 +50,8 @@ is private. (Only GitHub Enterprise Cloud can limit who sees one.)
 | --- | --- |
 | `content/` | The lessons, in Markdown |
 | `projects/` | The programs that the lessons build, with their tests |
-| `assets/` | Style, script and fonts |
+| `assets/` | Style (base.css, look.css), script and fonts |
+| `tools/look.mjs` | The look of this course: title pictures, home sections, chapter pages |
 | `tools/` | The build, the drawing tool and the checker |
 | `verified/` | What every example really printed |
 

@@ -83,6 +83,8 @@
       btn.onclick = () => { if (done[id]) delete done[id]; else done[id] = 1; store.set('tdn-done', done); draw(); paint(); }; draw();
     }
     if ($('.review', el)) withData(review);
+    if ($('#msg', el)) hash(el);
+    spy(el);
     paint();
   }
   function wireQuiz(q, after) {
@@ -92,6 +94,40 @@
       if (first) { score(q.dataset.q || q.id, ok); after?.(ok); first = false; }
       if (ok) { $('.why', q).hidden = false; $$('.opts button', q).forEach(x => x.disabled = x !== b); }
     });
+  }
+  // home: the SHA-256 of a message, bit by bit, as squares
+  function sha256(bytes) {
+    const K = [], H = []; let c = 0;
+    for (let n = 2; c < 64; n++) { let p = true; for (let i = 2; i * i <= n; i++) if (n % i === 0) { p = false; break; } if (p) { if (c < 8) H[c] = (Math.sqrt(n) % 1) * 2 ** 32 | 0; K[c++] = (Math.cbrt(n) % 1) * 2 ** 32 | 0; } }
+    const l = bytes.length, m = new Uint8Array(((l + 8 >> 6) + 1) * 64); m.set(bytes); m[l] = 128; const dv = new DataView(m.buffer); dv.setUint32(m.length - 4, l * 8);
+    const r = (x, n) => x >>> n | x << 32 - n, w = new Int32Array(64);
+    for (let o = 0; o < m.length; o += 64) {
+      for (let i = 0; i < 16; i++) w[i] = dv.getInt32(o + i * 4);
+      for (let i = 16; i < 64; i++) { const a = w[i - 15], b = w[i - 2]; w[i] = w[i - 16] + (r(a, 7) ^ r(a, 18) ^ a >>> 3) + w[i - 7] + (r(b, 17) ^ r(b, 19) ^ b >>> 10) | 0; }
+      let [a, b, d, e, f, g, h, k] = H;
+      for (let i = 0; i < 64; i++) { const t = k + (r(f, 6) ^ r(f, 11) ^ r(f, 25)) + (f & g ^ ~f & h) + K[i] + w[i] | 0, u = (r(a, 2) ^ r(a, 13) ^ r(a, 22)) + (a & b ^ a & d ^ b & d) | 0; k = h; h = g; g = f; f = e + t | 0; e = d; d = b; b = a; a = t + u | 0; }
+      [a, b, d, e, f, g, h, k].forEach((x, i) => H[i] = H[i] + x | 0);
+    }
+    return H.flatMap(x => Array.from({ length: 32 }, (_, i) => x >>> 31 - i & 1));
+  }
+  window.sha256bits = s => sha256(new TextEncoder().encode(s));
+  function hash(el) {
+    const inp = $('#msg', el), sq = $$('#hash rect', el), say = $('#hsay', el); let was = 'pay Ravi 500', now = inp.value;
+    const draw = () => {
+      if (inp.value === now) return; was = now; now = inp.value;
+      const a = sha256bits(was), b = sha256bits(now); let n = 0;
+      sq.forEach((x, i) => { const d = a[i] !== b[i]; n += d; x.setAttribute('class', (d ? 'd' : 'q') + b[i]); });
+      const big = doc.createElement('b'); big.textContent = n; say.replaceChildren(big, ` of 256 squares are different from ${was ? `"${was}"` : 'an empty message'}.`);
+    };
+    inp.addEventListener('input', draw); $$('.picks button', el).forEach(b => b.onclick = () => { inp.value = b.textContent; draw(); });
+  }
+  // marks the section you are reading in the list beside the text
+  let spying;
+  function spy(el) {
+    spying?.disconnect(); const links = $$('.toc a', el); if (!links.length || !window.IntersectionObserver) return;
+    const at = new Map(links.map(a => [doc.getElementById(a.getAttribute('href').slice(1).split('--').pop()), a]));
+    spying = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { links.forEach(a => a.removeAttribute('data-here')); at.get(e.target).setAttribute('data-here', ''); } }), { rootMargin: '-90px 0px -65% 0px' });
+    at.forEach((a, h) => h && spying.observe(h));
   }
   // Leitner boxes: a right answer moves a question to a longer gap, a wrong one back to today.
   const gaps = [0, 1, 3, 7, 16, 35], day = () => { const d = new Date(); return Math.floor((d - d.getTimezoneOffset() * 6e4) / 864e5); };

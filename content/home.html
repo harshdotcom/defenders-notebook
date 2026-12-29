@@ -1,13 +1,16 @@
 <section class="hero"><div class="wrap">
-<div><h1>Learn to defend, from first principles</h1>
-<p class="lead">Cyber security, cryptography and AI security in one notebook. Start from zero, work every idea by hand, break your own copies, and plan for what comes next.</p>
+<h1>Learn to defend, from first principles</h1>
+<div class="hg"><div><p class="lead">Cyber security, cryptography and AI security in one notebook. Start from zero, work every idea by hand, break your own copies, and plan for what comes next.</p>
 <div class="cta"><a class="btn" href="assets-threats.html">Start with lesson 1</a><a class="btn quiet" href="roadmap.html">See the full plan</a></div></div>
-{{trace}}
-</div></section>
-<section class="band alt"><div class="wrap two"><div><h2>Small steps, real output</h2>
-<p>Each lesson starts with something that goes wrong. Then comes a picture, a few lines you type yourself, and the fix. Mathematics is done with pencil and small numbers first. Key claims about the world carry a date, a source and a label that says how sure anyone can be.</p>
-<ul class="nums"><li><b>{{lessons}}</b>lessons in five parts</li><li><b>{{examples}}</b>examples, all run</li><li><b>{{sources}}</b>sources, all linked</li></ul></div>
-{{loop}}</div></section>
+{{look:hash}}
+<div class="msg"><label for="msg">A message. Change one letter.</label><input id="msg" value="pay Ravi 900" maxlength="80" autocomplete="off" spellcheck="false"><p class="picks"><button type="button">pay Ravi 500</button><button type="button">pay Ravi 900</button></p>
+<p id="hsay" aria-live="polite"><b>{{look:count}}</b> of 256 squares are different from "pay Ravi 500".</p><p class="small">The squares are the <a href="hashes.html">SHA-256 fingerprint</a> of the message, one square for each bit. Bright ones have just changed. Every lesson here carries the fingerprint of its own title.</p></div></div></div></section>
+<section class="band alt stage"><div class="wrap">{{trace}}</div></section>
+<section class="band"><div class="wrap two"><div><h2 class="big">Small steps, real output</h2>
+<p>Each lesson starts with something that goes wrong. Then comes a picture, a few lines you type yourself, and the fix. Mathematics is done with pencil and small numbers first. Key claims about the world carry a date, a source and a label that says how sure anyone can be.</p></div>
+{{loop}}</div><div class="wrap">
+<ul class="nums"><li><b>{{lessons}}</b>lessons in five parts</li><li><b>{{examples}}</b>examples, all run</li><li><b>{{sources}}</b>sources, all linked</li></ul></div></section>
 {{sprints}}
-<section class="band alt"><div class="wrap two"><div><h2>What is this attack?</h2><p>The attack decoder lists the attacks of this course: what you would notice, the first thing to do, and what prevents it.</p><p><a class="btn quiet" href="attacks.html">Open the attack decoder</a></p></div>
-<div><h2>The one rule</h2><p>Test only what you own, or what its owner has given you written permission to test. Everything here runs on your own computer.</p><p><a class="btn quiet" href="rules.html">Read the rules</a></p></div></div></section>
+<section class="band alt"><div class="wrap two top2"><div><h2 class="big">What is this attack?</h2><p>The attack decoder lists the attacks of this course: what you would notice, the first thing to do, and what prevents it.</p><p><a class="btn" href="attacks.html">Open the attack decoder</a></p></div>
+{{look:sample}}</div></section>
+<section class="rule"><div class="wrap"><h2>The one rule</h2><p>Test only what you own, or what its owner has given you written permission to test. Everything here runs on your own computer.</p><a class="btn" href="rules.html">Read the rules</a></div></section>
